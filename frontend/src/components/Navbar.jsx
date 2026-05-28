@@ -28,6 +28,9 @@ export default function Navbar() {
             <NavLink to="/trends" className={navLinkClass}>
               趋势分析
             </NavLink>
+            <NavLink to="/timeline" className={navLinkClass}>
+              时间线
+            </NavLink>
           </div>
         </div>
         <span className="text-blue-200/70 text-xs hidden md:inline">
