@@ -5,6 +5,8 @@ import CategoryTabs from '../components/CategoryTabs'
 import SearchBar from '../components/SearchBar'
 import NewsCardList from '../components/NewsCardList'
 import NewsModal from '../components/NewsModal'
+import WordCloud from '../components/WordCloud'
+import ExportButton from '../components/ExportButton'
 
 const ALL_CATEGORIES = [
   '全部', '合作签约', '战略布局', '财务业绩', '技术产品',
@@ -22,14 +24,12 @@ export default function HomePage() {
   const [selectedNews, setSelectedNews] = useState(null)
   const [loading, setLoading] = useState(false)
 
-  // 获取分类数据
   useEffect(() => {
     fetchCategories().then(data => {
       setCategoryCounts(data.categories || [])
     })
   }, [])
 
-  // 获取新闻
   const loadNews = useCallback(async () => {
     setLoading(true)
     try {
@@ -47,7 +47,6 @@ export default function HomePage() {
     loadNews()
   }, [loadNews])
 
-  // 切换分类时重置页码
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat)
     setPage(1)
@@ -71,14 +70,25 @@ export default function HomePage() {
         news={news}
       />
 
-      <div className="mt-6 flex flex-col sm:flex-row gap-3">
+      {/* 关键词词云 */}
+      <div className="mt-5 bg-white rounded-xl border border-slate-100 shadow-sm p-4">
+        <div className="flex items-center justify-between mb-2">
+          <h3 className="text-sm font-semibold text-slate-700">热门关键词</h3>
+        </div>
+        <WordCloud />
+      </div>
+
+      <div className="mt-5 flex flex-col sm:flex-row gap-3 items-start">
         <CategoryTabs
           categories={ALL_CATEGORIES}
           categoryCounts={categoryCounts}
           active={activeCategory}
           onChange={handleCategoryChange}
         />
-        <SearchBar value={keyword} onSearch={handleSearch} />
+        <div className="flex items-center gap-2 shrink-0">
+          <SearchBar value={keyword} onSearch={handleSearch} />
+          <ExportButton />
+        </div>
       </div>
 
       <NewsCardList
@@ -87,7 +97,6 @@ export default function HomePage() {
         onSelect={setSelectedNews}
       />
 
-      {/* 分页 */}
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-2 mt-8">
           <button
@@ -120,7 +129,6 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* 详情弹窗 */}
       {selectedNews && (
         <NewsModal
           news={selectedNews}
