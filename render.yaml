@@ -1,0 +1,27 @@
+services:
+  # ---------- 后端 Flask API ----------
+  - type: web
+    name: softnews-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    env: python-3.11.9
+    rootDir: backend
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: FLASK_ENV
+        value: production
+
+  # ---------- 前端静态站点（可选，也可用 Vercel） ----------
+  # 如果想全部放在 Render 上，取消注释下面的配置
+  # - type: web
+  #   name: softnews-frontend
+  #   runtime: static
+  #   rootDir: frontend
+  #   buildCommand: npm install && npm run build
+  #   staticPublishPath: dist
+  #   envVars:
+  #     - key: VITE_API_URL
+  #       value: https://softnews-api.onrender.com/api
