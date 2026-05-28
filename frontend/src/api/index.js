@@ -14,7 +14,7 @@ let _cache = null
 
 async function loadRawNews() {
   if (_cache) return _cache
-  const res = await fetch('/news_data.json')
+  const res = await fetch(import.meta.env.BASE_URL + 'news_data.json')
   const data = await res.json()
   _cache = (data.news || data).map(item => ({
     ...item,
